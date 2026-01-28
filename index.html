@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Sign Up Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Join Our Community</h2>
+    <p>Please fill in the details below to sign up</p>
+
+    <form>
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" required onchange="calculateAge()">
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age</label>
+            <input type="range" id="age" min="18" max="100" value="18"
+                   oninput="updateBySlider(this.value)">
+            <output id="ageValue">18</output>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group hidden" id="websiteGroup">
+            <label for="website">Website</label>
+            <input type="url" id="website">
+        </div>
+
+        <button type="submit">Sign Up</button>
+    </form>
+</div>
+
+<script>
+    function calculateAge() {
+        const dob = new Date(document.getElementById("dob").value);
+        const today = new Date();
+
+        let age = today.getFullYear() - dob.getFullYear();
+        const monthDiff = today.getMonth() - dob.getMonth();
+
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+            age--;
+        }
+
+        if (age < 18) age = 18;
+        if (age > 100) age = 100;
+
+        document.getElementById("age").value = age;
+        document.getElementById("ageValue").value = age;
+
+        toggleWebsite(age);
+    }
+
+    function updateBySlider(age) {
+        document.getElementById("ageValue").value = age;
+        toggleWebsite(age);
+    }
+
+    function toggleWebsite(age) {
+        const websiteGroup = document.getElementById("websiteGroup");
+        const websiteInput = document.getElementById("website");
+
+        if (age >= 25) {
+            websiteGroup.classList.remove("hidden");
+            websiteInput.required = true;
+        } else {
+            websiteGroup.classList.add("hidden");
+            websiteInput.required = false;
+            websiteInput.value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
